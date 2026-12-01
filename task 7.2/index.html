@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Image Gallery</title>
+
+    <style>
+        .thumb {
+            width: 120px;
+            height: 90px;
+            margin: 5px;
+            cursor: pointer;
+            border: 2px solid black;
+        }
+
+        .thumb:hover {
+            border: 3px solid blue;
+        }
+
+        #mainImage {
+            width: 400px;
+            height: 300px;
+        }
+    </style>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <h2>My Image Gallery</h2>
+
+    
+    <img id="mainImage"
+         src="https://picsum.photos/id/10/400/300">
+
+    <br><br>
+
+    <!-- Clickable Buttons -->
+    <button class="thumb" type="button">
+        <img src="https://picsum.photos/id/20/110/80" width="100%">
+    </button>
+
+    <button class="thumb" type="button">
+        <img src="https://picsum.photos/id/30/110/80" width="100%">
+    </button>
+
+    <button class="thumb" type="button">
+        <img src="https://picsum.photos/id/40/110/80" width="100%">
+    </button>
+
+</body>
+</html>
