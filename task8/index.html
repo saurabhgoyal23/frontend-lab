@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 8 - DOM Application</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f2f2f2;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        input {
+            padding: 8px;
+        }
+
+        button {
+            padding: 7px;
+            margin: 3px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            width: 400px;
+            margin: auto;
+        }
+
+        li {
+            background-color: white;
+            padding: 10px;
+            margin: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        #chessboard {
+            display: grid;
+            grid-template-columns: repeat(8, 50px);
+            width: 400px;
+            margin: 20px auto;
+            border: 2px solid black;
+        }
+
+        .square {
+            width: 50px;
+            height: 50px;
+        }
+    </style>
+</head>
+
+
+<body>
+    <h2>To-Do List</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter your task">
+    <button onclick="addTask()">Add Task</button>
+
+    <ul id="taskList"></ul>
+
+    <h2>Chessboard</h2>
+
+    <div id="chessboard"></div>
+
+    <script>
+
+        // Function to add task
+        function addTask() {
+
+            let input = document.getElementById("taskInput");
+            let task = input.value;
+
+            if (task === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            let li = document.createElement("li");
+
+            let checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+
+            let span = document.createElement("span");
+            span.innerText = task;
+
+            // Checkbox functionality
+            checkbox.addEventListener("change", function() {
+                span.classList.toggle("completed");
+            });
+
+            // Move Up button
+            let upBtn = document.createElement("button");
+            upBtn.innerText = "Up";
+
+            upBtn.onclick = function() {
+                let previous = li.previousElementSibling;
+
+                if (previous) {
+                    li.parentNode.insertBefore(li, previous);
+                }
+            };
+
+            // Move Down button
+            let downBtn = document.createElement("button");
+            downBtn.innerText = "Down";
+
+            downBtn.onclick = function() {
+                let next = li.nextElementSibling;
+
+                if (next) {
+                    li.parentNode.insertBefore(next, li);
+                }
+            };
+
+            li.appendChild(checkbox);
+            li.appendChild(span);
+            li.appendChild(upBtn);
+            li.appendChild(downBtn);
+
+            document.getElementById("taskList").appendChild(li);
+
+            input.value = "";
+        }
+
+
+        // Generate Chessboard dynamically
+        let board = document.getElementById("chessboard");
+
+        for (let row = 0; row < 8; row++) {
+
+            for (let col = 0; col < 8; col++) {
+
+                let square = document.createElement("div");
+
+                square.classList.add("square");
+
+                if ((row + col) % 2 === 0) {
+                    square.style.backgroundColor = "white";
+                }
+                else {
+                    square.style.backgroundColor = "black";
+                }
+
+                board.appendChild(square);
+            }
+        }
+
+    </script>
+
+</body>
+</html>
