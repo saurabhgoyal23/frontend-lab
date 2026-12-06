@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 9 - Promise</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+            background-color: lightgray;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Server Data Fetching</h2>
+
+    <button onclick="fetchData()">Fetch Data</button>
+
+    <p id="result">Click the button to fetch data</p>
+
+    <script>
+
+        function fetchData() {
+
+            document.getElementById("result").innerText =
+            "Fetching data...";
+
+            // Creating a Promise
+            let myPromise = new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let data = "Data received successfully from server!";
+
+                    resolve(data);
+
+                }, 3000);
+
+            });
+
+            // Handling Promise
+            myPromise.then(function(result) {
+
+                document.getElementById("result").innerText = result;
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
